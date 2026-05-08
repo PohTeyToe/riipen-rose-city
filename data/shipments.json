@@ -1,0 +1,132 @@
+{
+  "_note": "Mock data for concept demo. Not derived from any Rose City internal source.",
+  "shipments": [
+    {
+      "id": "SHP-44218",
+      "po": "PO-10472",
+      "carrier": "Day & Ross",
+      "carrier_type": "LTL",
+      "supplier": "Northway Hardware Co.",
+      "expected_pallets": 6,
+      "expected_units": 480,
+      "eta_window": "2026-05-07 09:00-11:00"
+    },
+    {
+      "id": "SHP-44219",
+      "po": "PO-10489",
+      "carrier": "Manitoulin Transport",
+      "carrier_type": "LTL",
+      "supplier": "Lakeside Paper Products",
+      "expected_pallets": 8,
+      "expected_units": 1024,
+      "eta_window": "2026-05-07 11:30-13:00"
+    },
+    {
+      "id": "SHP-44220",
+      "po": "PO-10501",
+      "carrier": "Purolator",
+      "carrier_type": "Parcel",
+      "supplier": "Halton Tooling Inc.",
+      "expected_pallets": 1,
+      "expected_units": 36,
+      "eta_window": "2026-05-07 14:00-16:00"
+    },
+    {
+      "id": "SHP-44221",
+      "po": "PO-10510",
+      "carrier": "Polaris Transportation",
+      "carrier_type": "LTL",
+      "supplier": "Bayfront Packaging",
+      "expected_pallets": 4,
+      "expected_units": 320,
+      "eta_window": "2026-05-08 08:00-10:00"
+    },
+    {
+      "id": "SHP-44222",
+      "po": "PO-10518",
+      "carrier": "Canpar Express",
+      "carrier_type": "Parcel",
+      "supplier": "Niagara Bottle Supply",
+      "expected_pallets": 2,
+      "expected_units": 600,
+      "eta_window": "2026-05-08 10:30-12:00"
+    },
+    {
+      "id": "SHP-44223",
+      "po": "PO-10526",
+      "carrier": "TST-CF Express Lines",
+      "carrier_type": "LTL",
+      "supplier": "Steel City Fasteners",
+      "expected_pallets": 5,
+      "expected_units": 720,
+      "eta_window": "2026-05-08 13:00-15:00"
+    },
+    {
+      "id": "SHP-44224",
+      "po": "PO-10533",
+      "carrier": "Day & Ross",
+      "carrier_type": "LTL",
+      "supplier": "Burlington Adhesives",
+      "expected_pallets": 3,
+      "expected_units": 144,
+      "eta_window": "2026-05-09 09:00-11:00"
+    },
+    {
+      "id": "SHP-44225",
+      "po": "PO-10541",
+      "carrier": "FedEx Freight",
+      "carrier_type": "LTL",
+      "supplier": "Mohawk Cleaning Supply",
+      "expected_pallets": 7,
+      "expected_units": 840,
+      "eta_window": "2026-05-09 11:00-13:00"
+    },
+    {
+      "id": "SHP-44226",
+      "po": "PO-10548",
+      "carrier": "ATS Andlauer",
+      "carrier_type": "LTL",
+      "supplier": "Stoney Creek Plastics",
+      "expected_pallets": 2,
+      "expected_units": 192,
+      "eta_window": "2026-05-09 14:00-16:00"
+    },
+    {
+      "id": "SHP-44227",
+      "po": "PO-10555",
+      "carrier": "UPS",
+      "carrier_type": "Parcel",
+      "supplier": "Dundas Office Supply",
+      "expected_pallets": 1,
+      "expected_units": 48,
+      "eta_window": "2026-05-10 09:30-11:00"
+    },
+    {
+      "id": "SHP-44228",
+      "po": "PO-10562",
+      "carrier": "Manitoulin Transport",
+      "carrier_type": "LTL",
+      "supplier": "Lakeside Paper Products",
+      "expected_pallets": 6,
+      "expected_units": 768,
+      "eta_window": "2026-05-10 11:30-13:00"
+    },
+    {
+      "id": "SHP-44229",
+      "po": "PO-10571",
+      "carrier": "Polaris Transportation",
+      "carrier_type": "LTL",
+      "supplier": "Ancaster Industrial",
+      "expected_pallets": 4,
+      "expected_units": 256,
+      "eta_window": "2026-05-10 14:00-16:00"
+    }
+  ],
+  "clerks": [
+    "Maya Chen",
+    "Tariq Hassan",
+    "Brett MacLeod",
+    "Priya Singh",
+    "Devon Rowe"
+  ]
+}

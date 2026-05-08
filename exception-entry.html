@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Log an Intake Exception: Receiving</title>
+<meta name="description" content="Concept tablet form for warehouse staff to log an intake exception when a shipment arrives short, damaged, or mislabeled." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell form-shell">
+
+  <header class="masthead">
+    <div>
+      <p class="masthead__title">Receiving Dock: Intake Exception</p>
+      <h1>Log a problem on this shipment</h1>
+    </div>
+    <nav class="masthead__nav" aria-label="Bundle">
+      <a href="index.html">Workflow</a>
+      <a href="exception-entry.html" class="is-current">Intake screen</a>
+      <a href="sop-receiving-exceptions.html">SOP</a>
+    </nav>
+  </header>
+
+  <p class="intro" style="margin-bottom: 22px;">
+    Use this screen when a truck shows up and something is off: a short count, damaged
+    pallet, mislabeled box, or anything else that shouldn't go to put-away. Keep it short.
+    Submit before the next pallet comes off the truck.
+  </p>
+
+  <form id="exception-form" class="form-card" novalidate>
+
+    <div class="field">
+      <label class="field__label" for="shipment-id">Shipment ID or PO</label>
+      <span class="field__help">Type a shipment number, PO, or supplier name. Pick one from the list.</span>
+      <div class="autocomplete-wrap">
+        <input
+          id="shipment-id"
+          name="shipment_id"
+          class="field__input"
+          type="text"
+          autocomplete="off"
+          inputmode="text"
+          placeholder="e.g. SHP-44218 or PO-10472"
+          required
+          aria-autocomplete="list"
+          aria-controls="shipment-list"
+        />
+        <div id="shipment-list" class="autocomplete-list" role="listbox" hidden></div>
+      </div>
+      <input type="hidden" id="shipment-data" />
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="type">Exception type</label>
+      <select id="type" name="type" class="field__select" required>
+        <option value="" disabled selected>Pick one&hellip;</option>
+        <option value="short">Short shipment: fewer pallets or units than the PO</option>
+        <option value="damaged">Damaged goods: crushed, wet, or broken cartons</option>
+        <option value="mislabeled">Mislabeled: label and contents don't match</option>
+        <option value="returned-to-carrier">Returned to carrier: refusing the load</option>
+        <option value="qty-mismatch">Quantity mismatch: carton count doesn't tie to BOL</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="field__label" id="severity-label">Severity</span>
+      <span class="field__help" id="severity-hint">Pick the severity that matches what the supervisor needs to see today.</span>
+      <div class="radio-group" role="radiogroup" aria-labelledby="severity-label">
+        <div class="radio-group__item radio-group__item--low">
+          <input type="radio" id="severity-low" name="severity" value="low" required />
+          <label for="severity-low">Low</label>
+        </div>
+        <div class="radio-group__item radio-group__item--med">
+          <input type="radio" id="severity-medium" name="severity" value="medium" />
+          <label for="severity-medium">Medium</label>
+        </div>
+        <div class="radio-group__item radio-group__item--high">
+          <input type="radio" id="severity-high" name="severity" value="high" />
+          <label for="severity-high">High</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="note">Short note for the supervisor</label>
+      <span class="field__help">One or two lines is fine. Describe what you saw, not what it might mean.</span>
+      <textarea
+        id="note"
+        name="note"
+        class="field__textarea"
+        maxlength="500"
+        placeholder="e.g. Pallet 3 of 6 has a wet bottom layer, two cartons soaked through. Top layer dry."
+      ></textarea>
+      <span class="counter" id="note-counter" aria-live="polite">0 / 500 characters</span>
+    </div>
+
+    <div class="field">
+      <span class="field__label">Photo</span>
+      <span class="field__help">Take a photo of the pallet, carton, or label so the supervisor can see what you saw. Optional but useful.</span>
+      <div id="photo-drop" class="photo-drop" tabindex="0" role="button" aria-label="Add photo">
+        <p class="photo-drop__label"><strong>Tap to add a photo</strong> or drag one here</p>
+        <p class="photo-drop__hint">JPG or PNG. Photos stay on this device for the demo.</p>
+      </div>
+      <input id="photo-input" type="file" accept="image/*" multiple capture="environment" hidden />
+      <div id="photo-preview" class="photo-preview" aria-live="polite"></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn--ghost" href="index.html">Back to workflow</a>
+      <button type="submit" class="btn">Log exception</button>
+    </div>
+  </form>
+
+  <section id="success-card" class="success-card" hidden aria-live="polite">
+    <p class="success-card__head">Exception logged</p>
+    <h2 class="success-card__title">Got it. Supervisor will see this on the next round.</h2>
+    <p class="success-card__meta">
+      Logged at <strong id="success-stamp"></strong> by <strong id="success-clerk"></strong>.
+      Reference: <strong id="success-ref"></strong>.
+    </p>
+    <dl class="success-card__details">
+      <dt>Shipment</dt><dd id="success-shipment"></dd>
+      <dt>Type</dt><dd id="success-type"></dd>
+      <dt>Severity</dt><dd id="success-severity"></dd>
+      <dt>Note</dt><dd id="success-note"></dd>
+    </dl>
+    <div class="actions">
+      <a class="btn btn--ghost" href="index.html">Back to workflow</a>
+      <button type="button" id="log-another" class="btn">Log another exception</button>
+    </div>
+  </section>
+
+  <footer class="disclaimer">
+    Concept-level mock built solo as a Riipen application artifact. Workflow, screens, and SOP are
+    educated guesses about a generic small-distribution-business operation, not derived from
+    Rose City Distribution Group's internal processes. Not affiliated with Rose City.
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

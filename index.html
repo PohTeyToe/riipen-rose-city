@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Receiving and Intake Exception Workflow: Concept Bundle</title>
+<meta name="description" content="Concept-level workflow, intake screen, and SOP for receiving exceptions in a small distribution warehouse." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell shell--wide">
+
+  <header class="masthead">
+    <div>
+      <p class="masthead__title">Receiving &amp; Intake Exception Workflow</p>
+      <h1>The Receiving Floor: Truck In, Stock Put Away</h1>
+    </div>
+    <nav class="masthead__nav" aria-label="Bundle">
+      <a href="index.html" class="is-current">Workflow</a>
+      <a href="exception-entry.html">Intake screen</a>
+      <a href="sop-receiving-exceptions.html">SOP</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <p>
+      Most warehouses don't lose hours to bad software. They lose hours to a short shipment that
+      nobody flagged on the dock, a damaged pallet that quietly ended up in put-away, or a
+      mislabeled box that turns up wrong in next week's pick. Once that mistake passes the receiving
+      door, it costs ten times more to untangle.
+    </p>
+    <p>
+      This bundle is one slice of that problem written for warehouse staff, not for engineers. A
+      flow showing how a truck moves through the receiving dock, a single-screen form for logging
+      an exception when something is off, and a one-page SOP a foreman can hand a new clerk on
+      their first morning. Everything below is concept-level: educated guesses about a
+      generic small-distribution operation, not anything sourced from inside Rose City.
+    </p>
+  </section>
+
+  <p class="section-label">Receiving flow</p>
+  <h2 class="section-heading">From the truck arriving to stock on the rack</h2>
+
+  <div class="flowchart-panel" aria-label="Receiving flowchart">
+    <div class="mermaid">
+flowchart TD
+  A([Truck arrives at dock]) --> B[Driver hands over Bill of Lading]
+  B --> C[Verify carrier &amp; PO number]
+  C --> D[Unload pallets / parcels]
+  D --> E{Count vs PO matches?}
+  E -- Yes --> F[Receiving inspection]
+  E -- No --> X1[/Short / Qty mismatch/]
+  F --> G{Pallets / cartons intact?}
+  G -- Yes --> H[Label check vs PO line]
+  G -- No --> X2[/Damaged goods/]
+  H --> I{Labels match expected SKUs?}
+  I -- Yes --> J[Put-away to rack location]
+  I -- No --> X3[/Mislabeled/]
+  J --> K([Inventory updated, ready for pick])
+
+  X1 --> Y[Open Intake Exception screen]
+  X2 --> Y
+  X3 --> Y
+  Y --> Z{Severity?}
+  Z -- Low --> Z1[Log, continue receiving]
+  Z -- Medium --> Z2[Notify shift lead before truck leaves]
+  Z -- High --> Z3[Stop put-away, radio supervisor]
+  Z1 --> J
+  Z2 --> J
+  Z3 --> RM[Hold goods in receiving stage area]
+
+  classDef happy fill:#e1e6d8,stroke:#4a5d3c,stroke-width:1.2px,color:#1a1a1a;
+  classDef short fill:#f4e7ce,stroke:#b07a2c,stroke-width:1.4px,color:#1a1a1a;
+  classDef damaged fill:#f3dad3,stroke:#9e3a2c,stroke-width:1.4px,color:#1a1a1a;
+  classDef mislabeled fill:#dae3ed,stroke:#4a6680,stroke-width:1.4px,color:#1a1a1a;
+  classDef gate fill:#fffdf7,stroke:#6a6a6a,stroke-width:1px,color:#1a1a1a;
+  classDef end_ fill:#fffdf7,stroke:#1a1a1a,stroke-width:1.4px,color:#1a1a1a;
+
+  class A,K,RM end_;
+  class B,C,D,F,H,J,Y,Z1,Z2,Z3 happy;
+  class E,G,I,Z gate;
+  class X1 short;
+  class X2 damaged;
+  class X3 mislabeled;
+    </div>
+  </div>
+
+  <div class="legend" role="group" aria-label="Exception color key">
+    <div class="legend__item legend__item--short">
+      <p class="legend__label">Short / Qty mismatch</p>
+      <p class="legend__text">Count is under what the PO calls for, or carton totals don't match the line items.</p>
+    </div>
+    <div class="legend__item legend__item--damaged">
+      <p class="legend__label">Damaged goods</p>
+      <p class="legend__text">Crushed cartons, wet pallets, broken seals, dented or leaking product.</p>
+    </div>
+    <div class="legend__item legend__item--mislabeled">
+      <p class="legend__label">Mislabeled</p>
+      <p class="legend__text">Box label says one SKU, contents are something else, or label is missing entirely.</p>
+    </div>
+  </div>
+
+  <p class="section-label">Timing markers</p>
+  <h2 class="section-heading">Targets at each stage of the receiving flow</h2>
+
+  <table class="timing-table" aria-label="Stage targets">
+    <thead>
+      <tr><th>Stage</th><th>Target</th><th>What "on time" looks like</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Truck check-in &amp; BOL handoff</td>
+        <td>3 min</td>
+        <td>Driver out of the cab, BOL on the receiving desk, dock door assigned.</td>
+      </tr>
+      <tr>
+        <td>Unload (LTL pallets)</td>
+        <td>6 min / pallet</td>
+        <td>Pallet on the floor, shrink wrap inspected, no obvious lean or crush.</td>
+      </tr>
+      <tr>
+        <td>Receiving inspection</td>
+        <td>4 min / pallet</td>
+        <td>Cartons counted against the BOL, condition noted, label check started.</td>
+      </tr>
+      <tr>
+        <td>Exception logged on screen</td>
+        <td>under 2 min</td>
+        <td>Shipment ID, type, severity, short note, photo. Submit before unloading the next pallet.</td>
+      </tr>
+      <tr>
+        <td>Put-away to rack</td>
+        <td>5 min / pallet</td>
+        <td>Pallet at its rack location, scanned in, inventory shows the goods on hand.</td>
+      </tr>
+      <tr>
+        <td>End-of-shift exception review</td>
+        <td>10 min / shift</td>
+        <td>Open exceptions printed, supervisor walks the receiving stage area, every item has a next step.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="section-label">In this bundle</p>
+
+  <div class="cards">
+    <a class="card" href="exception-entry.html">
+      <p class="card__kicker">Mock screen</p>
+      <p class="card__title">Intake Exception entry</p>
+      <p class="card__desc">A single-page form a clerk would use on a tablet at the receiving dock. Big tap targets, short fields, photo capture.</p>
+    </a>
+    <a class="card" href="sop-receiving-exceptions.html">
+      <p class="card__kicker">Training note</p>
+      <p class="card__title">SOP: Receiving exceptions</p>
+      <p class="card__desc">A one-page note in plain warehouse-floor English. When to use it, what counts as an exception, who to escalate to.</p>
+    </a>
+    <a class="card" href="BRIEF.md">
+      <p class="card__kicker">Concept brief</p>
+      <p class="card__title">Why this slice</p>
+      <p class="card__desc">A short read on why receiving exceptions, what was deliberately not built, and what the cover note says about scope.</p>
+    </a>
+  </div>
+
+  <footer class="disclaimer">
+    Concept-level mock built solo as a Riipen application artifact. Workflow, screens, and SOP are
+    educated guesses about a generic small-distribution-business operation, not derived from
+    Rose City Distribution Group's internal processes. Not affiliated with Rose City.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      fontFamily: '"Source Sans Pro", -apple-system, "Segoe UI", sans-serif',
+      fontSize: "14px",
+      primaryColor: "#fffdf7",
+      primaryTextColor: "#1a1a1a",
+      primaryBorderColor: "#6a6a6a",
+      lineColor: "#3a3a3a",
+      secondaryColor: "#efeae0",
+      tertiaryColor: "#f7f5f0"
+    },
+    flowchart: {
+      curve: "basis",
+      padding: 12,
+      nodeSpacing: 40,
+      rankSpacing: 50
+    }
+  });
+</script>
+</body>
+</html>
